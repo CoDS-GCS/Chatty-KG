@@ -1,12 +1,14 @@
- ChattyKG: An LLM-Powered Dialogue Platform for KGs 
- ---
- - - - - -
+# Chatty-KG: Conversational Question Answering over Knowledge Graphs
 
-Abstract
--------
-Conversational Question Answering over Knowledge Graphs (KGs) combines the factual grounding of KG-based QA with the interactive nature of dialogue systems. KGs are widely used in domain-specific and enterprise applications to provide structured, reliable knowledge. Large language models (LLMs) enable context-aware conversations. However, they often lack reliable grounding in these specialized settings, limiting their trustworthiness for domain-specific tasks. Traditional KGQA systems provide reliable answers by querying structured KGs, but usually support only single-turn questions with high latency. They also struggle with multi-turn dialogue challenges like coreference and context tracking. To overcome these limitations, we propose Chatty-KG, a modular multi-agent AI system for conversational question answering over KGs. Chatty-KG uses specialized agents that dynamically collaborate for contextual understanding, dialogue tracking, entity and relation linking, and structured query generation. This enables accurate and low-latency translation of natural language multi-turn questions into executable SPARQL queries. Our extensive experiments on large and diverse KGs show that Chatty-KG significantly outperforms state-of-the-art baselines in both single-turn and multi-turn QA, achieving higher F1 scores and consistency. Its modular design preserves dialogue coherence and handles context-dependent reasoning without fine-tuning. Evaluations with commercial (e.g., GPT-4o, Gemini-2.0) and open-weight (e.g., Phi-4, Gemma 3) LLMs confirm broad compatibility and stable performance. Overall, Chatty-KG unifies factual grounding with conversational adaptability to offer a scalable and extensible solution for reliable multi-turn KGQA.
-![GitHub Logo](chatty_kg.png)
+Chatty-KG is a multi-agent system that answers questions over a knowledge graph in a conversation. Its LLM agents track the dialogue, link entities and relations, and generate SPARQL queries. It needs no fine-tuning and no pre-processing of the graph.
 
+**Paper:** [Chatty-KG: A Multi-Agent AI System for On-Demand Conversational Question Answering over Knowledge Graphs](https://doi.org/10.1145/3786632), SIGMOD 2026. [arXiv](https://arxiv.org/abs/2511.20940)
+
+**Main result:** With GPT-4o, Chatty-KG reaches an F1 score of 80.39 on DBLP single-turn questions. KGQAn reaches 54.79, ColBERT 55.29 and GraphRAG 38.99. On the MAG graph, it answers a question in 3.1 seconds on average, compared with 19.4 seconds for KGQAn.
+
+[Installation](#installation) | [Run Chatty-KG](#running-chattykg) | [Citation](#citation)
+
+![Chatty-KG architecture](chatty_kg.png)
 
 Running ChattyKG
 -------------
@@ -58,6 +60,23 @@ from chattykg import ChattyKG
 
 my_chattykg = ChattyKG()
 answers = my_chattykg.ask(question_text=question_text, question_id=question['id'], knowledge_graph=knowledge_graph)
+```
+
+## Citation
+
+If you use this work, please cite:
+
+```bibtex
+@article{chattykg,
+  author  = {Reham Omar and Abdelghny Orogat and Ibrahim Abdelaziz and Omij Mangukiya and Panos Kalnis and Essam Mansour},
+  title   = {Chatty-KG: A Multi-Agent AI System for On-Demand Conversational Question Answering over Knowledge Graphs},
+  journal = {Proc. ACM Manag. Data},
+  volume  = {4},
+  number  = {1},
+  pages   = {18:1--18:26},
+  year    = {2026},
+  doi     = {10.1145/3786632}
+}
 ```
 
 ## License
